@@ -1,0 +1,90 @@
+﻿@model Eshop.Models.Produit
+
+@{
+    ViewBag.Title = "Edit";
+}
+
+<h2>Edit</h2>
+
+@* التعديل الجوهري: نموذج واحد يحتوي على جميع الحقول مع خاصية multipart/form-data *@
+@using (Html.BeginForm("Edit", "Produits", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Produit</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.Id)
+
+        @* عرض الصورة الحالية *@
+        <div class="form-group">
+            <label class="control-label col-md-2">current photo</label>
+            <div class="col-md-10">
+                @if (Model.produitImage != null)
+                {
+                    <img src="@Url.Action("GetImage", new { id = Model.Id })" width="150" class="img-thumbnail" />
+                }
+                else
+                {
+                    <span class="text-muted">No photo</span>
+                }
+            </div>
+        </div>
+
+        @* حقل تغيير الصورة *@
+        <div class="form-group">
+            <label class="control-label col-md-2">Change photo</label>
+            <div class="col-md-10">
+                <input type="file" name="upload" class="form-control" />
+                <small class="text-info"></small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NomProduit, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.NomProduit, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.NomProduit, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Quantite, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Quantite, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Quantite, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Prix, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Prix, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Prix, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
